@@ -35,7 +35,7 @@ local function latex_scratchpad(paste_visual, close_and_paste_keymap)
 
     width = width,
     height = height,
-    border = vim.opt.winborder:get() or "rounded",
+    border = vim.opt.winborder:get()[1] or "rounded",
     title = " LaTeX ",
     title_pos = "right",
     footer = " " .. close_and_paste_keymap .. " to close and insert contents ",
