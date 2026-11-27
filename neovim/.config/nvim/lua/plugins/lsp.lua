@@ -31,7 +31,13 @@ return {
     event = "VeryLazy",
     config = function ()
       vim.lsp.enable({ "lua_ls", "pylsp", "clangd", "nixd", "texlab",
-        "hls", "foam_ls", "julials", "tinymist", "ols" })
+        "hls", "foam_ls", "fatou", "tinymist", "ols" })
+
+      vim.lsp.config("fatou", {
+        cmd = { "fatou", "lsp" }, -- or the absolute path to the binary
+        filetypes = { "julia" },
+        root_markers = { "Project.toml", "JuliaProject.toml", ".git" },
+      })
 
       -- TODO? move lsp configs to nvim/lsp/
 
