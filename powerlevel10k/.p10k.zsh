@@ -198,19 +198,25 @@
   typeset -g POWERLEVEL9K_OS_ICON_FOREGROUND=255
 
   # OS icon background color
-  local default_gray=238
-  local nix_purple=055
-  local python_green=029
-  typeset -g POWERLEVEL9K_OS_ICON_BACKGROUND=$(
+  function get_os_icon_bg_color() {
+    local default_gray=238
+    local nix_purple=055
+    local python_green=029
     if [[ -n "$IN_NIX_SHELL" ]]; then
       echo $nix_purple
-    elif [[ -n "$VIRTUAL_ENV" ]]; then
+    elif [[ -n "$VIRTUAL_ENV"  || "$CONDA_SHLVL" -ge 1 ]]; then
       echo $python_green
     else
       echo $default_gray
     fi
-  )
-  # typeset -g POWERLEVEL9K_OS_ICON_FOREGROUND=$([[ -n "$IN_NIX_SHELL" ]] && echo 051 || echo 255)
+  }
+  function set_os_icon_bg_color() {  
+    typeset -g POWERLEVEL9K_OS_ICON_BACKGROUND=$(get_os_icon_bg_color)
+  }
+  # Set color immediately
+  set_os_icon_bg_color
+  # Set color on each command prompt, so it always matches venv state
+  add-zsh-hook precmd set_os_icon_bg_color
 
   # Custom icon.
   # typeset -g POWERLEVEL9K_OS_ICON_CONTENT_EXPANSION='⭐'
