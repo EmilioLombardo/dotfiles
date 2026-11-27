@@ -24,7 +24,7 @@ widget_spacing = 10
     accordion = true
     accordion_direction = "start"
     enabled = true
-    fill = "surface_variant"
+    fill = "surface_container"
     id = "g1"
     members = [ "sysmon", "sysmon_3", "sysmon_2" ]
     opacity = 0.0
@@ -285,7 +285,7 @@ widget_order = [
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.0
         background_radius = 32.0
         center_password_text = false
