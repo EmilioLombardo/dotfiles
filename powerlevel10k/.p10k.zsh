@@ -220,7 +220,7 @@
 
   # Custom icon.
   # typeset -g POWERLEVEL9K_OS_ICON_CONTENT_EXPANSION='⭐'
-  # If on CachyOS, set OS icon to that of Arch Linux
+  # If on CachyOS, set OS icon manually
   local os_release_id
   if [[ -r /etc/os-release ]]; then
     local lines=(${(f)"$(</etc/os-release)"})
@@ -228,7 +228,7 @@
     (( $#lines == 1 )) && os_release_id=${(Q)${lines[1]#ID=}}
   fi
   case $os_release_id in
-    *cachyos*)    typeset -g POWERLEVEL9K_OS_ICON_CONTENT_EXPANSION='󰣇';;
+    *cachyos*)    typeset -g POWERLEVEL9K_OS_ICON_CONTENT_EXPANSION='';;
   esac
 
   ################################[ prompt_char: prompt symbol ]################################
