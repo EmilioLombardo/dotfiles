@@ -90,7 +90,7 @@ return {
         pylsp = {
           plugins = {
             ruff = {
-              lineLength = 80,
+              lineLength = 88,
             },
           }
         }
