@@ -69,7 +69,7 @@ return {
     "jiangmiao/auto-pairs",-- {{{
     config = function()
       vim.api.nvim_create_autocmd("FileType", {
-        pattern = { "tex", "markdown" },
+        pattern = { "tex", "markdown", "typst" },
         callback = function()
           vim.b.AutoPairs = vim.fn.AutoPairsDefine({["$"]="$"})
         end
