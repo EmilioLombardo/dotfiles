@@ -42,6 +42,8 @@ vim.g.netrw_bufsettings = "noma nomod nu nobl nowrap ro rnu"
 -- Case insensitive searching UNLESS /C or capital in search
 vim.o.ignorecase = true
 vim.o.smartcase = true
+-- Preview search matches while typing search pattern
+vim.o.incsearch = true
 -- No search highlight
 vim.o.hlsearch = false
 vim.opt.path:append("**") -- use :find to search in subdirectories as well
