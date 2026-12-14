@@ -8,6 +8,7 @@ return {
     lazy = false,
     priority = 1000,
     config = function ()
+      local palette = require("nightfly").palette
       local custom_highlight_augroup = vim.api.nvim_create_augroup("CustomHighlight", {})
       vim.api.nvim_create_autocmd("ColorScheme", {
         pattern = "nightfly",
@@ -15,7 +16,6 @@ return {
           local function set_hl(name, opts)
             vim.api.nvim_set_hl(0, name, opts)
           end
-          local palette = require("nightfly").palette
           local hl_Normal = vim.api.nvim_get_hl(0, {name="Normal"})
           local hl_LineNr = vim.api.nvim_get_hl(0, {name="LineNr"})
 
@@ -72,6 +72,24 @@ return {
           -- }}}
 
         end,
+        group = custom_highlight_augroup,
+      })
+
+      -- Update multicursor colour based on if follow mode is active or not
+      local update_multicursor_hl = function()
+        if vim.o.follow == false then
+          vim.api.nvim_set_hl(0, "MCursor", { bg = palette.orange, fg = palette.bg })
+        else
+          vim.api.nvim_set_hl(0, "MCursor", { bg = palette.peach, fg = palette.bg })
+        end
+      end
+      vim.api.nvim_create_autocmd("OptionSet", {
+        pattern = "follow",
+        callback = update_multicursor_hl,
+        group = custom_highlight_augroup,
+      })
+      vim.api.nvim_create_autocmd("BufEnter", {
+        callback = update_multicursor_hl,
         group = custom_highlight_augroup,
       })
 
