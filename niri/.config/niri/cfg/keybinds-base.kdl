@@ -106,6 +106,7 @@ binds {
     Mod+Ctrl+F     { expand-column-to-available-width; }
     Mod+F          { maximize-column; }
     Mod+Shift+F    { fullscreen-window; }
+    // Mod+Ctrl+Shift+F { toggle-windowed-fullscreen; }
 
     Mod+C          { center-column; }
     Mod+Ctrl+C     { center-visible-columns; }
@@ -135,6 +136,7 @@ binds {
     Mod+S { set-dynamic-cast-window; }
     Mod+Shift+S { clear-dynamic-cast-target; }
     Mod+Ctrl+S { set-dynamic-cast-monitor; }
+    Mod+P repeat=false { spawn-sh "wl-mirror $(niri msg --json focused-output | jq -r .name)"; }
 
 
     // ─── Emergency Escape Key ───
