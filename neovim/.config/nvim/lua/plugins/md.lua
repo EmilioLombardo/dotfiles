@@ -139,7 +139,7 @@ return {
       on_attach = function(bufnr) -- (fun(bufnr: integer)) callback when plugin attaches to a buffer
         local map = vim.keymap.set
         local opts = { buffer = bufnr }
-        map({ 'n', 'i' }, '<c-l>', '<Cmd>MDListItemBelow<CR>', opts)
+        map({ 'n', 'i' }, '<s-c-l>', '<Cmd>MDListItemBelow<CR>', opts)
         map({ 'n', 'i' }, '<m-c-l>', '<Cmd>MDListItemAbove<CR>', opts)
         -- map('n', '<M-c>', '<Cmd>MDTaskToggle<CR>', opts)
         -- map('x', '<M-c>', ':MDTaskToggle<CR>', opts)
