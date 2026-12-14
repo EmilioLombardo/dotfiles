@@ -78,14 +78,6 @@ window-rule {
    open-focused false
 }
 
-// Noctalia (settings)
-window-rule {
-    match app-id=r#"noctalia.noctalia-qs$"# title="^Noctalia$"
-    // open-maximized true
-    default-column-width { proportion 0.66667; }
-    geometry-corner-radius 19
-}
-
 // Use wider window for these apps
 window-rule {
     // New, empty browser window
