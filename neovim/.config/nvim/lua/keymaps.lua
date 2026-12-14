@@ -7,6 +7,61 @@ vim.keymap.set({ 'n', 'v' }, '<Space>', '<Nop>', { silent = true })
 vim.keymap.set({ 'n', 'v' }, 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
 vim.keymap.set({ 'n', 'v' }, 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 
+local function do_norm_cmd_and_set_dotrepeat(normal_command)
+  return function()
+    for _=1,vim.v.count1 do vim.cmd("normal! "..normal_command) end
+    -- vim.api.nvim_call_function("repeat#set", {"\\<Cmd>normal! 1Qj\\<CR>", vim.v.count})
+    vim.cmd([[silent! call repeat#set("\<Cmd>normal! ]]
+      .. normal_command ..
+      [[\<CR>", v:count)]])
+  end
+end
+
+-- multi-cursor stuff
+vim.keymap.set({ 'n', 'x' }, '<c-q>', "Q")      -- add/remove cursor
+vim.keymap.set({ 'n', 'x' }, '<c-n>', "]C")     -- next cursor
+vim.keymap.set({ 'n', 'x' }, '<c-p>', "[C")     -- previous cursor
+vim.keymap.set({ 'n', 'x' }, '<leader>f', "q=") -- toggle follow mode
+vim.keymap.set("n", "<leader>a", require("multicursor_utils").align_cursors)
+vim.keymap.set('n', '<leader>j', do_norm_cmd_and_set_dotrepeat("1Qj"))
+vim.keymap.set('n', '<leader>k', do_norm_cmd_and_set_dotrepeat("1Qk"))
+vim.keymap.set('n', '<leader>n', do_norm_cmd_and_set_dotrepeat("*N1Qn"))
+vim.keymap.set('n', '<leader>N', do_norm_cmd_and_set_dotrepeat("#n1QN"))
+-- Place multicursor and search forwards for selected text
+vim.keymap.set('x', '<leader>n', function()
+  -- {{{
+  vim.bo.follow = false
+  local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  local multicursors = vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1)
+  local old_reg = vim.fn.getreginfo("9")
+  if multicursors then
+    -- Clear all multicursors
+		vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+  end
+  vim.api.nvim_feedkeys(
+    vim.api.nvim_replace_termcodes("\"9y/\\V<C-R>9<CR>N1Qn", true, true, true), "ni", false)
+  vim.cmd([[silent! call repeat#set("\<Cmd>normal! 1Qn\<CR>", v:count)]])
+  vim.fn.setreg('9', old_reg)
+  -- }}}
+end)
+-- Place multicursor and search backwards for selected text 
+vim.keymap.set('x', '<leader>N', function()
+  -- {{{
+  vim.bo.follow = false
+  local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  local multicursors = vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1)
+  local old_reg = vim.fn.getreginfo("9")
+  if multicursors then
+    -- Clear all multicursors
+		vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+  end
+  vim.api.nvim_feedkeys(
+    vim.api.nvim_replace_termcodes("\"9y/\\V<C-R>9<CR>n1QN", true, true, true), "ni", false)
+  vim.cmd([[silent! call repeat#set("\<Cmd>normal! 1QN\<CR>", v:count)]])
+  vim.fn.setreg("9", old_reg)
+  -- }}}
+end)
+
 -- ctrl-u/d and n/N centre the cursor
 vim.keymap.set('n', '<c-d>', '<c-d>zz')
 vim.keymap.set('n', '<c-u>', '<c-u>zz')
