@@ -19,14 +19,14 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
   spec = {
     -- import your plugins
-    { import = "plugins" },
+    { import = "plugins" }, -- .config/nvim/lua/plugins/*
   },
   lockfile = vim.fn.stdpath("data") .. "/lazy-lock.json",
   -- Configure any other settings here. See the documentation for more details.
   -- colorscheme that will be used when installing plugins.
   install = { colorscheme = { "habamax" } },
   -- automatically check for plugin updates
-  checker = { enabled = true },
+  checker = { enabled = true, notify = false },
   -- don't generate a notification every time any plugin config is edited
   change_detection = { notify = false },
 })
