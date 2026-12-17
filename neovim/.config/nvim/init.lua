@@ -32,6 +32,10 @@ vim.o.cursorline = true    -- Highlight line containing cursor
 vim.o.breakindent = true
 vim.o.winborder = "rounded" -- border style for all floating windows
 
+-- GUI
+vim.o.guifont = "FiraCode Nerd Font:h13"
+require("neovide")
+
 -- NETRW (file explorer)
 vim.g.netrw_winsize = 25 -- Set window width
 vim.g.netrw_banner = 0   -- Disable help banner
