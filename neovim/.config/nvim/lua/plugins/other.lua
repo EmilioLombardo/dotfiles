@@ -136,9 +136,9 @@ return {
 
       -- Journal-local mappings (only active when editing pages of the journal)
       vim.g.wiki_mappings_local_journal = {-- {{{
-        ['<plug>(wiki-journal-prev)'] = '<c-p>',
-        ['<plug>(wiki-journal-next)'] = '<c-n>',
-        ['<plug>(wiki-journal-copy-tonext)'] = '<leader><c-n>',
+        ['<plug>(wiki-journal-prev)'] = '<c-8>',
+        ['<plug>(wiki-journal-next)'] = '<c-9>',
+        -- ['<plug>(wiki-journal-copy-tonext)'] = '<leader><c-n>',
         ['<plug>(wiki-journal-toweek)'] = '<wiki-prefix>u',
         ['<plug>(wiki-journal-tomonth)'] = '<wiki-prefix>m',
       }-- }}}
